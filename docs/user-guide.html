@@ -1,0 +1,1069 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Date Book User Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: sticky contents rail on the left (collapses to a chip bar on phones), one long readable column on the right.
+   Identity: the planner's own cyan-on-navy, used as a light "paper" theme by day and the real HUD look by night. */
+:root{
+  --bg:#f3f7fa; --card:#ffffff; --ink:#142235; --mut:#586b80; --line:#d9e3ec;
+  --pri:#0b7fa8; --priS:#e0f3fa; --ok:#16845a; --okS:#e1f5ec; --warn:#a65a00; --warnS:#fff1da; --bad:#c2263a; --badS:#fde9ec;
+  --kbd:#eef3f8;
+  --display:'Sora','Segoe UI',system-ui,sans-serif; --body:'Source Sans 3','Hiragino Sans','Noto Sans JP',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#050d1a; --card:#0a1b2e; --ink:#dcf3ff; --mut:#85a9c3; --line:#133e5c;
+  --pri:#2bd4ff; --priS:#0a3149; --ok:#35e8b0; --okS:#0a3327; --warn:#ffb83d; --warnS:#352609; --bad:#ff6b7a; --badS:#3a141b; --kbd:#0e2740; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#050d1a; --card:#0a1b2e; --ink:#dcf3ff; --mut:#85a9c3; --line:#133e5c;
+  --pri:#2bd4ff; --priS:#0a3149; --ok:#35e8b0; --okS:#0a3327; --warn:#ffb83d; --warnS:#352609; --bad:#ff6b7a; --badS:#3a141b; --kbd:#0e2740; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:1.0625rem/1.6 var(--body);margin:0;padding-block:0 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px}
+header.hero{max-width:1120px;margin:0 auto;padding:44px 0 26px}
+.hero h1{font:700 2.1rem/1.15 var(--display);margin:0 0 10px;text-wrap:balance}
+.hero p{margin:0;color:var(--mut);max-width:60ch;font-size:1.1rem}
+.hero .url{display:inline-block;margin-top:14px;font:600 .95rem var(--body);background:var(--priS);color:var(--pri);padding:5px 12px;border-radius:6px}
+nav.toc{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;font-size:.95rem}
+nav.toc input{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:9px 11px;font:inherit;margin-bottom:12px}
+nav.toc a{display:block;color:var(--mut);text-decoration:none;padding:6px 10px;border-left:2px solid var(--line)}
+nav.toc a:hover,nav.toc a.on{color:var(--pri);border-left-color:var(--pri);background:var(--priS)}
+nav.toc .grp{font:600 .72rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:16px 0 4px 10px}
+main{min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px 28px;margin-bottom:22px}
+section[hidden]{display:none}
+h2{font:700 1.45rem/1.25 var(--display);margin:0 0 6px;text-wrap:balance}
+h3{font:700 1.05rem var(--display);margin:24px 0 6px}
+.lead{color:var(--mut);margin:0 0 14px}
+p{margin:.55em 0}
+ul,ol{padding-left:1.25em;margin:.5em 0}
+li{margin:.3em 0}
+kbd{font:600 .85em var(--body);background:var(--kbd);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 7px}
+b.t{color:var(--pri)}
+.tip,.warn,.ok{border-radius:8px;padding:11px 14px;margin:14px 0;font-size:.98rem}
+.tip{background:var(--priS)} .warn{background:var(--warnS)} .ok{background:var(--okS)}
+.tip b:first-child,.warn b:first-child,.ok b:first-child{display:block;font:700 .72rem var(--body);letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+.tip b:first-child{color:var(--pri)} .warn b:first-child{color:var(--warn)} .ok b:first-child{color:var(--ok)}
+.tbl{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:.98rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .75rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:14px 0}
+.cards>div{border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-width:0}
+.cards h4{margin:0 0 4px;font:700 1rem var(--display)}
+.cards p{margin:.3em 0;color:var(--mut);font-size:.97rem}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:42px;margin:14px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;background:var(--pri);color:var(--bg);font:700 .9rem var(--display);display:grid;place-items:center}
+.day{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 18px;border-top:1px solid var(--line);padding:12px 0}
+.day:first-of-type{border-top:0}
+.day b{font:700 .95rem var(--display);color:var(--pri)}
+.empty{display:none;color:var(--mut);padding:30px 0;text-align:center}
+@media(max-width:860px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+  nav.toc{position:static;max-height:none;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:6px}
+  nav.toc input{flex:1 1 100%}
+  nav.toc .grp{display:none}
+  nav.toc a{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:.9rem}
+  section{padding:20px 18px}
+  .hero h1{font-size:1.65rem}
+  .day{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a{color:var(--pri)}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+
+html[data-l="en"] .ja,html[data-l="ja"] .en{display:none!important}
+.langsw{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.langsw button{border:0;background:var(--card);color:var(--mut);padding:7px 16px;font:600 .92rem var(--body);cursor:pointer}
+html[data-l="en"] .langsw button[data-l="en"],html[data-l="ja"] .langsw button[data-l="ja"]{background:var(--pri);color:var(--bg)}
+.hero h1{display:block}
+html[data-l="ja"] body{line-height:1.8}
+html[data-l="ja"] h1,html[data-l="ja"] h2,html[data-l="ja"] h3,html[data-l="ja"] h4,html[data-l="ja"] th{font-family:var(--body);font-weight:700}
+</style>
+
+<header class="hero en" lang="en"><div class="langsw" role="group" aria-label="Language / 言語"><button type="button" data-l="en">English</button><button type="button" data-l="ja">日本語</button></div>
+  <h1>Date Book User Guide</h1>
+  <p>Everything your planner can do, in the order you will use it. Start with "Your first 10 minutes", then keep the daily routine nearby.</p>
+  <span class="url">your-site.example/planner</span>
+</header>
+<header class="hero ja" lang="ja">
+  <div class="langsw" role="group" aria-label="Language / 言語"><button type="button" data-l="en">English</button><button type="button" data-l="ja">日本語</button></div><h1>手帳アプリ 使い方ガイド</h1>
+  <p>このプランナーでできることを、使う順番にまとめました。まず「最初の10分」を読んで、毎日の使い方はそばに置いておいてください。</p>
+  <span class="url">your-site.example/planner</span>
+</header>
+
+<div class="wrap">
+<nav class="toc en" lang="en" aria-label="Contents">
+  <input type="search" class="qin" placeholder="Search this guide" aria-label="Search this guide">
+  <div class="grp">Start here</div>
+  <a href="#start">Your first 10 minutes</a>
+  <a href="#daily">Daily routine</a>
+  <a href="#phone">Phone and sign-in</a>
+  <div class="grp">Tabs</div>
+  <a href="#today">Today</a>
+  <a href="#calendar">Calendar</a>
+  <a href="#tasks">Tasks</a>
+  <a href="#focus">Focus</a>
+  <a href="#habits">Habits</a>
+  <a href="#work">Work</a>
+  <a href="#life">Life</a>
+  <a href="#stats">Stats</a>
+  <a href="#notes">Notes and Countdowns</a>
+  <a href="#tools">Tools</a>
+  <a href="#settings">Settings</a>
+  <a href="#layout">Customize layout</a>
+  <a href="#bell">Activity bell</a>
+  <a href="#fromothers">To-dos from others</a>
+  <a href="#photos">Photos</a>
+  <a href="#money">Money between us</a>
+  <a href="#aicap">AI capture</a>
+  <a href="#companion">Your companion</a>
+  <div class="grp">Sharing and help</div>
+  <a href="#sharing">Sharing with other people</a>
+  <a href="#limits">What Google can't do</a>
+  <a href="#fix">If something looks wrong</a>
+  <a href="#keys">Shortcuts</a>
+</nav>
+<nav class="toc ja" lang="ja" aria-label="目次">
+  <input type="search" class="qin" placeholder="ガイド内を検索" aria-label="ガイド内を検索">
+  <div class="grp">はじめに</div>
+  <a href="#start-ja">最初の10分</a>
+  <a href="#daily-ja">毎日の使い方</a>
+  <a href="#phone-ja">スマホとログイン</a>
+  <div class="grp">各タブ</div>
+  <a href="#today-ja">今日</a>
+  <a href="#calendar-ja">予定(カレンダー)</a>
+  <a href="#tasks-ja">タスク</a>
+  <a href="#focus-ja">集中</a>
+  <a href="#habits-ja">習慣</a>
+  <a href="#work-ja">仕事</a>
+  <a href="#life-ja">生活</a>
+  <a href="#stats-ja">統計</a>
+  <a href="#notes-ja">ノートとカウントダウン</a>
+  <a href="#tools-ja">ツール</a>
+  <a href="#settings-ja">設定</a>
+  <a href="#layout-ja">画面のカスタマイズ</a>
+  <a href="#bell-ja">アクティビティのベル</a>
+  <a href="#fromothers-ja">ほかの人からのToDo</a>
+  <a href="#photos-ja">写真</a>
+  <a href="#money-ja">お金の貸し借り</a>
+  <a href="#aicap-ja">AIキャプチャ</a>
+  <a href="#companion-ja">コンパニオン</a>
+  <div class="grp">共有・困ったとき</div>
+  <a href="#sharing-ja">ほかの人と共有</a>
+  <a href="#limits-ja">Googleでできないこと</a>
+  <a href="#fix-ja">うまくいかないとき</a>
+  <a href="#keys-ja">ショートカット</a>
+</nav>
+
+<main>
+
+<section id="start" class="en" lang="en">
+  <h2>Your first 10 minutes</h2>
+  <p class="lead">Do these once. After that the app mostly runs itself.</p>
+  <ol class="steps">
+    <li><b>Sign in with Google.</b> Use your own Gmail. The first time, Google shows a warning screen: tap <b>Advanced</b>, then <b>Continue</b>. Your data stays in your own Google account.</li>
+    <li><b>Pick a theme.</b> Tap the paint palette at the top. HUD is the dark Tony Stark look, Kawaii is pink, Pro is clean and professional (light or dark).</li>
+    <li><b>Set your defaults in Settings.</b> Choose your language, which day the week starts on, your default calendar for new events, and your default task list.</li>
+    <li><b>Add your categories.</b> Settings has a Task categories box. Rename the six starters (Work, Personal, Instagram, Teaching, Health, Bills) or add your own, with an icon and a color.</li>
+    <li><b>Add one thing in each place.</b> One task, one event, one countdown, one habit. Seeing them on the Today page is the fastest way to understand the app.</li>
+    <li><b>Install it on your phone.</b> See "Phone and sign-in" below.</li>
+  </ol>
+  <div class="tip"><b>Tip</b>The first screen shows a Quick tips card. Tap "Got it" to dismiss it. You can bring it back from Settings, "Show tips again".</div>
+</section>
+
+<section id="daily" class="en" lang="en">
+  <h2>Daily routine</h2>
+  <p class="lead">A simple rhythm that uses most of the app without feeling like work.</p>
+  <div class="day"><b>Morning</b><div>Open <b>Today</b>. Read the schedule and the overdue list. Pick your <b>Top 3</b> for the day. If a day is overloaded, you will see a red clock chip. Move something with the ⏰ button.</div></div>
+  <div class="day"><b>During the day</b><div>Drop every stray thought into the <b>quick capture</b> box on Today. Tick tasks off as you finish. Run a <b>Focus</b> timer when you need to get something done.</div></div>
+  <div class="day"><b>Evening</b><div>Tick your <b>habits</b>. Add a line to the <b>Daily log</b> (mood, water, sleep, gratitude). Turn inbox items into real tasks.</div></div>
+  <div class="day"><b>Weekly</b><div>Open <b>Stats</b>, then <b>Review</b>. See what you finished and what slipped. Plan next week in the Week calendar. Use templates for repeat jobs like test prep.</div></div>
+  <div class="day"><b>Monthly</b><div>Check <b>Life</b> for bills, the budget and subscriptions. Use <b>Work</b> to plan next month's curriculum and Instagram posts.</div></div>
+</section>
+
+<section id="phone" class="en" lang="en">
+  <h2>Phone and sign-in</h2>
+  <h3>Install it like an app</h3>
+  <ul>
+    <li><b>iPhone:</b> open the link in Safari, tap Share, then <b>Add to Home Screen</b>.</li>
+    <li><b>Android:</b> open it in Chrome, tap the menu, then <b>Install app</b>.</li>
+  </ul>
+  <h3>The bottom bar</h3>
+  <p>On a phone the bottom bar shows Today, Calendar, Tasks and Focus. Everything else is behind <b>More</b>.</p>
+  <h3>Sign out</h3>
+  <p>The <b>Sign out</b> button is at the top right on every screen, including your phone. Always use it on a shared computer. In Settings, <b>Sign out and disconnect from Google</b> also removes the app's permission completely.</p>
+  <h3>Face ID or fingerprint lock</h3>
+  <p>In Settings, "Face ID / fingerprint lock" offers three choices: off, ask once after sign-in, or ask every time the app opens.</p>
+  <div class="warn"><b>Good to know</b>This lock is a convenience on that one device. It does not replace your phone passcode.</div>
+  <h3>Being asked to reconnect</h3>
+  <p>Google sign-in expires about every hour in the background. The app renews it quietly. If a red bar appears asking you to reconnect, tap <b>Reconnect</b>. It takes one tap.</p>
+</section>
+
+<section id="today" class="en" lang="en">
+  <h2>Today</h2>
+  <p class="lead">Your control room. Everything for today on one screen.</p>
+  <div class="cards">
+    <div><h4>Header panel</h4><p>Live clock, today's date, counts of events and tasks due, how many are overdue, how much of the year is done, and your <b>next deadline</b> in the box on the right.</p></div>
+    <div><h4>Week strip</h4><p>Seven days with dots for how busy each one is. Tap a day to open it in the Day calendar.</p></div>
+    <div><h4>Today's schedule</h4><p>Events from every calendar you have turned on, with the current one highlighted. The orange clock chip is the total planned time. It turns red when the day is overloaded.</p></div>
+    <div><h4>Tasks</h4><p>Grouped as Overdue, Due today, This week and No deadline. Tap a circle to finish a task, ★ to star, ⏰ to snooze.</p></div>
+    <div><h4>Quick capture</h4><p>Type anything and press Add. It lands in your Inbox. Later, tap <b>→ Task</b> to turn it into a real task.</p></div>
+    <div><h4>Top 3, Bills, Countdowns, Notes, Habits</h4><p>Smaller cards on the right. Bills due soon only appears when you have something unpaid in the next 7 days.</p></div>
+  </div>
+</section>
+
+<section id="calendar" class="en" lang="en">
+  <h2>Calendar</h2>
+  <p class="lead">This reads and writes your real Google Calendar, so changes show up everywhere.</p>
+  <div class="tbl"><table>
+    <tr><th>View</th><th>Use it for</th></tr>
+    <tr><td><b>Month</b></td><td>The big picture. A week-number column is on the left. Tap a day to see its details below.</td></tr>
+    <tr><td><b>Week</b></td><td>Hour-by-hour planning. <b>Tap an empty hour</b> to add an event that starts there. Overlapping events sit side by side.</td></tr>
+    <tr><td><b>Day</b></td><td>The same hour grid for one day, with a red line for the current time.</td></tr>
+    <tr><td><b>Agenda</b></td><td>A simple list of the next 45 days.</td></tr>
+    <tr><td><b>Timeline</b></td><td>A 30-day bar chart. Good for multi-day events and spotting clashes.</td></tr>
+    <tr><td><b>Year</b></td><td>A heatmap. Darker squares mean busier days. Tap a day to open it.</td></tr>
+  </table></div>
+  <h3>Everyday actions</h3>
+  <ul>
+    <li><b>New event:</b> the + Event button, or press <kbd>c</kbd>. Choose which calendar it goes to. The form warns you when other people can see that calendar.</li>
+    <li><b>Reschedule a task:</b> on a computer, drag it onto a day in the Month or Week view. On a phone use ⏰.</li>
+    <li><b>Show or hide a calendar:</b> tap its colored chip at the top. A 👥 marks a shared calendar.</li>
+    <li><b>Today button:</b> jumps back to now. The arrows move by a month, week or day depending on the view.</li>
+    <li><b>Japanese holidays:</b> shown in red. You can turn them off in Settings. Rokuyo (六曜) can be turned on in Settings.</li>
+    <li><b>Print:</b> the 🖨 button prints the page in a clean layout.</li>
+  </ul>
+  <div class="tip"><b>Tip</b>Tasks that have a due time also appear on the Week and Day grids, in green.</div>
+</section>
+
+<section id="tasks" class="en" lang="en">
+  <h2>Tasks</h2>
+  <p class="lead">Your real Google Tasks, with extras on top.</p>
+  <h3>Adding a task</h3>
+  <p>Press <b>+ Task</b> or <kbd>n</kbd>. Only the title is required. Everything else is optional:</p>
+  <div class="tbl"><table>
+    <tr><th>Field</th><th>What it does</th></tr>
+    <tr><td>Due date and time</td><td>The time makes the task appear on the Week and Day grids and gives you a reminder.</td></tr>
+    <tr><td>Priority</td><td>Colors a dot: blue, orange or red.</td></tr>
+    <tr><td>Category</td><td>Adds an icon and a colored edge, and lets you filter and sort.</td></tr>
+    <tr><td>Estimated minutes</td><td>Feeds the daily workload total and the overloaded-day warning.</td></tr>
+    <tr><td>Status</td><td>Not started, In progress, Waiting or Done.</td></tr>
+    <tr><td>Repeat</td><td>Every N days, weeks, months or years. When you finish it, the next one is created automatically.</td></tr>
+    <tr><td>Can't start until…</td><td>Pick another task. You cannot finish this one until that one is done.</td></tr>
+    <tr><td>Tags</td><td>Comma-separated words you can filter by.</td></tr>
+    <tr><td>Star</td><td>Starred tasks always sort to the top.</td></tr>
+    <tr><td>Subtasks</td><td>Open a task and press Add subtask. A progress bar shows how many are done.</td></tr>
+    <tr><td>Duplicate</td><td>Copies the task, then you edit the copy.</td></tr>
+  </table></div>
+  <h3>The five views</h3>
+  <ul>
+    <li><b>List:</b> filter by list, category, status or tag, search, and sort by date, priority, category or status.</li>
+    <li><b>Board:</b> four columns by status. Drag a card between columns on a computer, or use ◀ ▶ on a phone.</li>
+    <li><b>Matrix:</b> splits open tasks into Do first, Schedule, Quick, and Later. Urgent means due within 2 days or overdue. Important means priority Medium or High, or starred.</li>
+    <li><b>Archive:</b> everything you finished.</li>
+    <li><b>Trash:</b> deleted tasks. Press Restore to bring one back. Restored tasks get a new identity, and any sharing is switched off.</li>
+  </ul>
+  <h3>Snooze and reschedule</h3>
+  <p>Press ⏰ on any task for +1 day, +1 week, next Monday, a date you pick, or Remove date.</p>
+  <h3>Templates</h3>
+  <p>A template creates several tasks at once, spaced from a start date. Three come built in: Monthly test prep, New Instagram video and Next month curriculum. Make your own with one task per line in this form:</p>
+  <p><kbd>title | +days | category | priority 0-3 | minutes</kbd></p>
+  <p>Example: <kbd>Film | +1 | Instagram | 2 | 60</kbd></p>
+  <h3>Links and phone numbers</h3>
+  <p>Web addresses and phone numbers in a task's notes become tappable.</p>
+  <div class="ok"><b>Undo</b>After you finish or delete a task, a message appears at the bottom with an <b>Undo</b> button for a few seconds.</div>
+</section>
+
+<section id="focus" class="en" lang="en">
+  <h2>Focus</h2>
+  <p class="lead">A timer that also keeps score.</p>
+  <ul>
+    <li><b>Start focus:</b> a countdown (25 minutes by default). When it ends, a 5 minute break starts automatically. Change both lengths on the same screen.</li>
+    <li><b>Stopwatch:</b> counts up. Use it for open-ended work.</li>
+    <li><b>Working on:</b> choose a task before you start. The time is saved against it.</li>
+    <li><b>Time tracked this week:</b> a bar chart by day and a list by task. Sessions shorter than 30 seconds are not saved.</li>
+    <li><b>Today's top 3:</b> the three things that would make today a success. Tick them as you finish. They also show on Today.</li>
+  </ul>
+  <div class="tip"><b>Tip</b>The browser tab title shows the running time, so you can check it from another tab. Turn on "Play a sound" in Settings to hear when time is up.</div>
+  <div class="warn"><b>Good to know</b>A running timer lives on the device you started it on. It does not move to your other devices. Your saved sessions do sync.</div>
+</section>
+
+<section id="habits" class="en" lang="en">
+  <h2>Habits</h2>
+  <ul>
+    <li><b>Monthly grid:</b> one row per habit, one square per day. Tap a square to tick it. Use the arrows to see other months. Each row shows the streak (🔥) and which day since you started, plus a percentage for the month.</li>
+    <li><b>Goals:</b> add a goal with a date and a list of milestones, one per line. Tick milestones as you go and the progress bar fills. With no milestones, you set the percentage by hand.</li>
+    <li><b>Daily log:</b> pick a day, then record mood (five faces), glasses of water, hours of sleep, minutes of exercise, a gratitude line and a journal entry. The last 7 days appear as a small table.</li>
+  </ul>
+</section>
+
+<section id="work" class="en" lang="en">
+  <h2>Work</h2>
+  <p class="lead">Built for your school and your Instagram.</p>
+  <h3>Instagram planner</h3>
+  <p>Each post moves through <b>Idea → Editing → Scheduled → Posted</b>. Each one holds a title, date, caption, hashtags, a video link and notes.</p>
+  <ul>
+    <li><b>▶</b> moves it to the next stage.</li>
+    <li><b>📅</b> puts it on your default Google Calendar on the post date.</li>
+    <li><b>✓</b> makes a task from it, in the Instagram category.</li>
+  </ul>
+  <h3>Curriculum planner</h3>
+  <p>Pick a month. Fill in the theme (tap a suggestion chip or type your own), the test date with its countdown, learning objectives, activities and materials, and notes. Add individual lessons with a date, objective and activities. It opens on next month by default.</p>
+  <h3>Templates</h3>
+  <p>The same templates as in Tasks, in one place. Press <b>Use</b> to create the tasks.</p>
+</section>
+
+<section id="life" class="en" lang="en">
+  <h2>Life</h2>
+  <p class="lead">Five small tools for everyday money and home.</p>
+  <div class="cards">
+    <div><h4>Bills</h4><p>Add a bill or subscription with an amount and a due day. Choose monthly or yearly. Tick it paid each month. The top shows what is due, paid, left, and your subscription total per month.</p></div>
+    <div><h4>Budget</h4><p>Log expenses by category and see the month's total. Set a monthly budget in Settings and a bar shows how much is left. It turns red when you go over.</p></div>
+    <div><h4>Lists</h4><p>Shopping and packing lists, or any list you name. Tick items, remove ticked items with one press.</p></div>
+    <div><h4>Contacts</h4><p>Names with phone numbers you can tap to call. Add a birthday or anniversary and it appears in a countdown list above.</p></div>
+    <div><h4>Meals</h4><p>A week grid of breakfast, lunch and dinner. Type and it saves. The 🖨 button prints a weekly menu.</p></div>
+  </div>
+  <div class="tip"><b>Tip</b>Change the currency symbol in Settings (¥, $, €, £ or ₩).</div>
+</section>
+
+<section id="stats" class="en" lang="en">
+  <h2>Stats</h2>
+  <ul>
+    <li><b>Headline numbers:</b> tasks finished all time, your day streak, a productivity score, and the percent finished on time.</li>
+    <li><b>Productivity score:</b> tasks finished in the last 7 days, divided by those plus anything still overdue.</li>
+    <li><b>Charts:</b> completed per week, by category, by priority, on time versus late.</li>
+    <li><b>Next 14 days:</b> planned time per day (events plus task estimates), with a warning for any day over your limit.</li>
+  </ul>
+  <h3>Review</h3>
+  <p>Switch to <b>Review</b> for a week or month. It lists what you finished, what slipped, and what is next, with focus time, average mood and habit completion. Use the arrows to look at earlier periods.</p>
+</section>
+
+<section id="notes" class="en" lang="en">
+  <h2>Notes and Countdowns</h2>
+  <h3>Notes</h3>
+  <p>Add as many notes as you like, each with a title and body. Pin the important ones and they stay at the top. The Today page has a quick note box. The search button at the top searches notes too.</p>
+  <h3>Countdowns</h3>
+  <p>Count the days to a trip, a test, a birthday or any date.</p>
+  <ul>
+    <li><b>+ Countdown:</b> name, date, an emoji icon, and an optional start date for the progress bar.</li>
+    <li><b>Repeat every year:</b> use this for birthdays and anniversaries.</li>
+    <li><b>Show on Today:</b> turn this off to keep a countdown only on its own tab.</li>
+    <li>After the date passes it counts up as days since.</li>
+    <li><b>From an event:</b> when you add or edit a calendar event, tick <b>⏳ Also show a countdown to this date</b>. One save creates both. Changing or deleting the event updates or removes the countdown.</li>
+    <li>Tap any countdown to edit or delete it.</li>
+  </ul>
+</section>
+
+<section id="tools" class="en" lang="en">
+  <h2>Tools</h2>
+  <ul>
+    <li><b>Date calculator:</b> days between two dates, add or subtract days from a date, and business days until a deadline (skipping weekends and holidays).</li>
+    <li><b>Year progress and This month:</b> percentage done, days and weeks left.</li>
+    <li><b>Clocks:</b> Tokyo plus one city you choose.</li>
+    <li><b>Export .ics:</b> a calendar file of your events and open tasks, for Apple Calendar or any other calendar app.</li>
+    <li><b>Backup:</b> Export JSON saves everything the app stores. Import JSON merges a backup back in. Export CSV gives you tasks for a spreadsheet.</li>
+  </ul>
+  <div class="tip"><b>Tip</b>Make a JSON backup now and then. It is the one thing that protects you if you ever clear your Drive data.</div>
+</section>
+
+<section id="settings" class="en" lang="en">
+  <h2>Settings</h2>
+  <div class="tbl"><table>
+    <tr><th>Setting</th><th>What it changes</th></tr>
+    <tr><td>Language</td><td>English or 日本語, switchable any time. The 日本語 / EN button at the top does the same.</td></tr>
+    <tr><td>Theme</td><td>HUD, Kawaii, Pro or Pro dark.</td></tr>
+    <tr><td>Companion</td><td>Pick the character in the Today header, or None. See "Your companion".</td></tr>
+    <tr><td>Week starts on, 12/24 hour</td><td>Sunday or Monday. Clock format.</td></tr>
+    <tr><td>Default calendar and list</td><td>Where new events and new tasks go.</td></tr>
+    <tr><td>Shared calendar for sharing tasks</td><td>Which shared calendar the 👥 button sends tasks to. See the next section.</td></tr>
+    <tr><td>Japanese holidays, rokuyo</td><td>Turn each on or off.</td></tr>
+    <tr><td>Reminders while the page is open</td><td>Browser notifications for tasks and events. Pick how many minutes before. In-page pop-ups and a sound are separate switches.</td></tr>
+    <tr><td>Date format</td><td>Match your language, or force English or Japanese dates.</td></tr>
+    <tr><td>Busy-day warning</td><td>The number of planned hours after which a day is flagged red. Default is 8.</td></tr>
+    <tr><td>Currency, monthly budget</td><td>Used in Life.</td></tr>
+    <tr><td>Large text</td><td>Makes everything bigger.</td></tr>
+    <tr><td>Task categories</td><td>Rename, recolor, add or remove. Under each one, type labels separated by commas (for example, the companies under Work). When you add a task, a second dropdown appears with those labels, and you can filter the Tasks list by one.</td></tr>
+    <tr><td>Face ID lock</td><td>See "Phone and sign-in".</td></tr>
+  </table></div>
+</section>
+
+<section id="layout" class="en" lang="en">
+  <h2>Customize layout</h2>
+  <p class="lead">Too much on screen? Hide what you don't use and put the rest in the order you like. Nothing is deleted, and only you see your layout.</p>
+  <h3>Simple mode</h3>
+  <ol class="steps">
+    <li>Open <b>Settings</b> and find <b>Customize layout</b>.</li>
+    <li>Press <b>Simple mode</b>. You keep Today, Calendar, Tasks and Settings, and the Today page shows only the schedule, AI capture, quick capture and tasks.</li>
+    <li>Press <b>Show everything</b> any time to bring it all back.</li>
+  </ol>
+  <h3>Choose and order things yourself</h3>
+  <ul>
+    <li><b>Tabs:</b> untick a tab to hide it. Use ▲ ▼ to change the order. Today and Settings are always on.</li>
+    <li><b>Phone:</b> the bottom bar shows the first four tabs in your order. The rest are under <b>More</b>. Put your favorites first.</li>
+    <li><b>Today page cards:</b> untick a card to hide it. ▲ ▼ move it up or down, and ◀ ▶ move it to another column. On a narrow screen the columns stack: left, then middle, then right.</li>
+    <li><b>Reset order</b> puts everything back in the original order and keeps your hide and show choices.</li>
+  </ul>
+</section>
+
+<section id="bell" class="en" lang="en">
+  <h2>Activity bell</h2>
+  <p class="lead">See what other people added, changed or removed on your shared calendars, without having to look for it.</p>
+  <ol class="steps">
+    <li>Look for the <b>🔔</b> at the top. A red number means something new happened.</li>
+    <li>Tap the bell. You see a list: who added it, what it is, which calendar, and how long ago. New items are highlighted.</li>
+    <li>Tap an item to jump to that day. Opening the list marks everything as read.</li>
+  </ol>
+  <h3>Good to know</h3>
+  <ul>
+    <li>It shows the last 7 days, and only changes made by <b>other people</b>. Your own changes never ring your bell.</li>
+    <li>It checks every few minutes while the planner is open, and when you come back to the page. It cannot alert you while the page is closed.</li>
+    <li>It covers shared calendars only, not your personal one.</li>
+    <li>To turn it off, go to <b>Settings</b> and untick <b>Activity bell</b>.</li>
+  </ul>
+</section>
+
+<section id="fromothers" class="en" lang="en">
+  <h2>To-dos from others</h2>
+  <p class="lead">Someone who shares a calendar with you can put a to-do right at the top of your Today page, so you see it first thing in the morning.</p>
+  <h3>Sending a to-do</h3>
+  <ol class="steps">
+    <li>On the Today page, find the <b>📌 To-dos from others</b> card and press <b>+ Send a to-do</b>.</li>
+    <li>Type what needs doing and pick the day. It is saved on the shared calendar with a 📌 in front.</li>
+    <li>Press <b>Save</b>. The other person sees it on their Today page.</li>
+  </ol>
+  <h3>Receiving and finishing</h3>
+  <ul>
+    <li>Items for today, and anything unfinished from the last 7 days, are listed in the card. Older, unfinished ones show the day they were due in red.</li>
+    <li>Tap the circle to mark one done. It gets a ✓ for both of you. Tap <b>Undo</b> right after if you tapped by mistake.</li>
+    <li>A task shared with the <b>👥</b> button also appears here for the other person.</li>
+    <li>Your own items never show in your own list. Only things other people sent you do.</li>
+    <li>If you can't see the card, open <b>Settings → Customize layout</b> and make sure it is ticked.</li>
+  </ul>
+</section>
+
+<section id="photos" class="en" lang="en">
+  <h2>Photos</h2>
+  <p class="lead">Attach a photo to an event or a task and open it again later.</p>
+  <ol class="steps">
+    <li>Open an event or task and find <b>📎 Photo</b>.</li>
+    <li>Choose a picture. On a phone you can take one or pick one from your gallery.</li>
+    <li>Press <b>Save</b>. The photo is shrunk, saved in a Google Drive folder named <b>Date Book photos</b>, and a link is added to the notes.</li>
+    <li>Open the item again and press the <b>📎 Photo</b> button to see it. In Google Calendar the link is clickable too.</li>
+  </ol>
+  <h3>Good to know</h3>
+  <ul>
+    <li>The photo lives in your own Google Drive and counts toward your storage.</li>
+    <li>If the item is on a shared calendar, the app also shares that photo with the people on that calendar so they can open it. Items on your personal calendar and tasks that are not shared stay private.</li>
+    <li>The first time, Google asks for one extra permission. Press <b>Sign out</b>, sign in again and allow it.</li>
+    <li>Deleting an item does not delete the photo. You can delete it from the Drive folder.</li>
+  </ul>
+</section>
+
+<section id="money" class="en" lang="en">
+  <h2>Money between us</h2>
+  <p class="lead">Keep track of what you pay for each other and always see who owes whom. The <b>💰 Money</b> tab does the math.</p>
+  <h3>Adding an entry</h3>
+  <ol class="steps">
+    <li>Open the <b>Money</b> tab (on a phone it may be under <b>More</b>) and press <b>+ Entry</b>.</li>
+    <li>Choose the type: <b>I paid, we split it</b>, <b>I paid for them</b>, <b>I paid them back</b>, or <b>They paid me back</b>.</li>
+    <li>Type what it was for, the amount in yen and the date. For a split, drag the slider to set the other person's share. 50 is an even split.</li>
+    <li>A line under the form says what the entry does to the balance. Press <b>Save</b>.</li>
+    <li>Optional: attach a receipt photo. It is saved in your Google Drive and shared with the other person.</li>
+  </ol>
+  <h3>Reading the balance</h3>
+  <ul>
+    <li>The top card says who owes whom, for example "they owe you ¥2,500", and shows what each of you paid and how much has been paid back.</li>
+    <li>The ledger lists every entry with its effect and a running balance. Green means they owe you more. Orange means you owe them more.</li>
+    <li>When you settle up, press the button on the top card. It records the payment and the balance goes to zero.</li>
+  </ul>
+  <h3>Good to know</h3>
+  <ul>
+    <li>Both of you see the same ledger. Entries are saved on your shared calendar as all-day "💰" items, and the planner keeps them out of your normal calendar view.</li>
+    <li>You can edit or delete only the entries you added. Whoever enters an entry is the one who paid.</li>
+    <li>You can type a name for the other person at the bottom of the tab. Only you see it.</li>
+    <li>Both of you need the latest planner file for this to work.</li>
+  </ul>
+</section>
+
+<section id="aicap" class="en" lang="en">
+  <h2>AI capture</h2>
+  <p class="lead">Paste a conversation and let AI find the dates, tasks and bills in it. You check everything before it is saved.</p>
+  <h3>How to use it</h3>
+  <ol class="steps">
+    <li>On the <b>Today</b> page, paste a chat, email or message into the <b>AI capture</b> box. English or Japanese.</li>
+    <li>Press <b>✨ Read it</b>. After a few seconds you see one card for each thing it found.</li>
+    <li>On each card you can untick it, edit the title, change the <b>type</b> (Calendar, Task, Remind me, Bill, Note, Contact), change the date and time, and choose <b>where it goes</b>: your calendar or a shared calendar, or a task list.</li>
+    <li>Press <b>Add</b>. The planner shows a list of what was created and where.</li>
+  </ol>
+  <h3>Good to know</h3>
+  <ul>
+    <li><b>Nothing is saved until you press Add.</b> If a date was not in the text, the card is left empty and marked with an orange note. Items that need a date (Calendar, Remind me) are skipped if you leave the date empty.</li>
+    <li><b>Remind me</b> creates a short calendar event with a pop-up alert at that time, so it rings on your phone even when the planner is closed.</li>
+    <li><b>Bill</b> can be a one-time task, or it can repeat monthly or yearly and go into the Bills page.</li>
+    <li>The text you paste is sent to Google's Gemini AI to be read. Do not paste passwords, card numbers or anything private.</li>
+    <li>There is a daily limit. If you see "limit reached", try again later.</li>
+  </ul>
+</section>
+
+<section id="companion" class="en" lang="en">
+  <h2>Your companion</h2>
+  <p class="lead">A small character lives in the header of the Today page. Tap it and it says something short, blinks and hops.</p>
+  <h3>Choose yours</h3>
+  <ol class="steps">
+    <li>Open <b>Settings</b> and find the <b>Companion</b> card.</li>
+    <li>Tap one of the characters shown. A pair stands side by side.</li>
+    <li>Tap <b>None</b> if you prefer the plain header.</li>
+  </ol>
+  <h3>Good to know</h3>
+  <ul>
+    <li>You only see your own choices. Nobody can see what other people can pick or have picked.</li>
+    <li>Your choice is saved to your own Google account, so it follows you to your phone and other computers.</li>
+    <li>The characters talk in English or Japanese, following your language setting.</li>
+    <li>If you see only the small round character and "None", your Google first name was not recognized. Ask whoever runs your copy of the planner to add you.</li>
+  </ul>
+</section>
+
+<section id="sharing" class="en" lang="en">
+  <h2>Sharing with other people</h2>
+  <p class="lead">Your things are private. Only what you put on a shared calendar is seen by others.</p>
+  <h3>What is private and what is shared</h3>
+  <div class="tbl"><table>
+    <tr><th>Item</th><th>Who sees it</th></tr>
+    <tr><td>Your own calendar</td><td>Only you.</td></tr>
+    <tr><td>Tasks, habits, notes, countdowns, bills, and everything in Life, Work and Focus</td><td>Only you.</td></tr>
+    <tr><td>Events on a shared calendar such as "Shared Calendar"</td><td>Everyone that calendar is shared with.</td></tr>
+  </table></div>
+  <h3>Set up a shared calendar</h3>
+  <ol class="steps">
+    <li>In Google Calendar on a computer, create a new calendar (for example "Shared Calendar").</li>
+    <li>Open its settings, then <b>Share with specific people</b>, and add the other person's Gmail. Choose <b>Make changes to events</b>.</li>
+    <li>They accept it from the email Google sends, and make sure it is ticked on the left of their calendar.</li>
+    <li>Both of you reload the planner. The calendar appears with a 👥, and in the calendar dropdown when adding an event.</li>
+  </ol>
+  <div class="warn"><b>Never</b>Do not tick "Make available to the public" on any calendar. That makes it visible to anyone on the internet.</div>
+  <h3>Share a task</h3>
+  <p>Google Tasks cannot be shared between people, so the app shares a deadline instead:</p>
+  <ol>
+    <li>In Settings, set <b>Shared calendar for sharing tasks</b>.</li>
+    <li>On a task, press the 👥 button, or tick the share box inside the task.</li>
+    <li>The app adds an all-day event with the task title on the due date to the shared calendar. Finishing the task puts a ✓ in front of the title. Un-sharing or deleting the task removes the event.</li>
+  </ol>
+  <p>The task needs a due date to be shared. Only the title and date are shared, never your notes, tags or priority.</p>
+</section>
+
+<section id="limits" class="en" lang="en">
+  <h2>What Google can't do</h2>
+  <p class="lead">So nothing surprises you.</p>
+  <div class="tbl"><table>
+    <tr><th>Feature</th><th>How it works here</th></tr>
+    <tr><td>Recurring tasks, due times, the Waiting status, category colors, priority, tags, estimates</td><td>Google Tasks has no place for these, so the app keeps them in a hidden file in your Google Drive. They work in the planner but do not show in the Google Tasks app.</td></tr>
+    <tr><td>Reminders</td><td>Only while the planner page is open. For alerts at any time, rely on the Google Calendar app's notifications.</td></tr>
+    <tr><td>Sharing tasks</td><td>As a title and date on a shared calendar (see above).</td></tr>
+    <tr><td>Sign-in</td><td>Google asks you to approve again about every 7 days while the app is in Testing mode. Publishing the app in Google Cloud stops that.</td></tr>
+  </table></div>
+  <div class="ok"><b>Your data</b>Everything is saved in your own Google account: Calendar, Tasks, and one hidden Drive file that only this app can open. Nothing is stored on the website's server.</div>
+</section>
+
+<section id="fix" class="en" lang="en">
+  <h2>If something looks wrong</h2>
+  <div class="tbl"><table>
+    <tr><th>Problem</th><th>Try this</th></tr>
+    <tr><td>A shared calendar is missing</td><td>Check the other person accepted the share email, the calendar is ticked in Google Calendar, and their permission is "Make changes to events". Then reload the planner.</td></tr>
+    <tr><td>A red "reconnect" bar</td><td>Tap Reconnect.</td></tr>
+    <tr><td>Changes from the update don't show</td><td>Hard refresh: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> on Windows, <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> on Mac. On a phone, close the app and reopen it. If the icon is stuck on an old version, remove it and add it to the Home Screen again.</td></tr>
+    <tr><td>The status shows "Offline"</td><td>Check your connection. Your latest changes are held and sent when it comes back.</td></tr>
+    <tr><td>A task is missing</td><td>Check the filters at the top of Tasks and the Show completed box. Look in Trash.</td></tr>
+    <tr><td>An event is missing</td><td>Make sure its calendar chip is turned on at the top of the Calendar tab.</td></tr>
+    <tr><td>Notifications never appear</td><td>Turn on "Reminders while the page is open" in Settings and allow notifications in your browser. The page must be open.</td></tr>
+  </table></div>
+</section>
+
+<section id="keys" class="en" lang="en">
+  <h2>Shortcuts</h2>
+  <p class="lead">For a computer keyboard. Press <kbd>?</kbd> in the app to see this list.</p>
+  <div class="tbl"><table>
+    <tr><th>Key</th><th>Action</th></tr>
+    <tr><td><kbd>n</kbd></td><td>New task</td></tr>
+    <tr><td><kbd>c</kbd></td><td>New event</td></tr>
+    <tr><td><kbd>t</kbd></td><td>Go to Today</td></tr>
+    <tr><td><kbd>/</kbd></td><td>Search everything</td></tr>
+    <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Previous or next month, week or day in the Calendar</td></tr>
+    <tr><td><kbd>?</kbd></td><td>Show the shortcut list</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Close a pop-up</td></tr>
+  </table></div>
+</section>
+
+<section id="start-ja" class="ja" lang="ja">
+  <h2>最初の10分</h2>
+  <p class="lead">最初に一度だけやることです。あとはほぼ自動で動きます。</p>
+  <ol class="steps">
+    <li><b>Googleでログインします。</b>自分のGmailを使います。初回はGoogleの警告画面が出るので、<b>詳細</b>→<b>続行</b>を押します。データは自分のGoogleアカウントの中にだけ保存されます。</li>
+    <li><b>テーマを選びます。</b>上にあるパレットのボタンを押します。HUDは暗いアイアンマン風、Kawaiiはピンク、Proはすっきりしたビジネス風(明るい/暗い)です。</li>
+    <li><b>設定で基本を決めます。</b>言語、週の始まり、新しい予定の保存先カレンダー、標準のタスクリストを選びます。</li>
+    <li><b>カテゴリを整えます。</b>設定の「タスクのカテゴリ」で、最初の6つ(仕事、個人、Instagram、教える、健康、支払い)の名前を変えたり、アイコンと色つきで追加したりできます。</li>
+    <li><b>それぞれ1つずつ追加します。</b>タスク、予定、カウントダウン、習慣を1つずつ入れて、「今日」画面に出るのを見るのが一番早く慣れる方法です。</li>
+    <li><b>スマホに入れます。</b>下の「スマホとログイン」を見てください。</li>
+  </ol>
+  <div class="tip"><b>ヒント</b>最初の画面に「使い方のヒント」カードが出ます。「OK」で閉じられます。設定の「ヒントを再表示」でまた出せます。</div>
+</section>
+
+<section id="daily-ja" class="ja" lang="ja">
+  <h2>毎日の使い方</h2>
+  <p class="lead">負担にならず、アプリの大部分を使えるリズムです。</p>
+  <div class="day"><b>朝</b><div><b>今日</b>を開きます。予定と期限切れを確認して、<b>今日の重要3つ</b>を決めます。予定が詰まりすぎている日は赤い時計マークが出るので、⏰ボタンで動かします。</div></div>
+  <div class="day"><b>日中</b><div>思いついたことは今日画面の<b>クイック入力</b>にどんどん入れます。終わったタスクは丸をタップしてチェック。集中したいときは<b>集中</b>タイマーを使います。</div></div>
+  <div class="day"><b>夜</b><div><b>習慣</b>をチェックします。<b>今日の記録</b>に気分・水・睡眠・感謝を1行。受信箱の内容を本当のタスクにします。</div></div>
+  <div class="day"><b>週ごと</b><div><b>統計</b>の<b>振り返り</b>で、終わったことと持ち越したことを見ます。週カレンダーで来週を計画します。テストの準備など繰り返しの作業はテンプレートを使います。</div></div>
+  <div class="day"><b>月ごと</b><div><b>生活</b>で支払い・家計・サブスクを確認。<b>仕事</b>で来月のカリキュラムとInstagram投稿を計画します。</div></div>
+</section>
+
+<section id="phone-ja" class="ja" lang="ja">
+  <h2>スマホとログイン</h2>
+  <h3>アプリのように入れる</h3>
+  <ul>
+    <li><b>iPhone:</b>Safariでリンクを開き、共有ボタン→<b>ホーム画面に追加</b>。</li>
+    <li><b>Android:</b>Chromeで開き、メニュー→<b>アプリをインストール</b>。</li>
+  </ul>
+  <h3>下のバー</h3>
+  <p>スマホでは下のバーに「今日・予定・タスク・集中」が並び、そのほかは<b>その他</b>の中にあります。</p>
+  <h3>ログアウト</h3>
+  <p>右上の<b>ログアウト</b>ボタンは、スマホを含めどの画面にもあります。共用のパソコンでは必ず押してください。設定の<b>ログアウトしてGoogleとの連携を解除</b>を使うと、アプリの許可も完全に取り消せます。</p>
+  <h3>Face ID・指紋ロック</h3>
+  <p>設定の「Face ID・指紋ロック」では、オフ、ログイン後に1回だけ確認、アプリを開くたびに確認、の3つから選べます。</p>
+  <div class="warn"><b>ご注意</b>このロックはその端末での簡易ロックです。スマホのパスコードの代わりにはなりません。</div>
+  <h3>「再接続」を求められたら</h3>
+  <p>Googleのログインは約1時間ごとに切れますが、アプリが裏で自動更新します。赤いバーで再接続を求められたら<b>再接続</b>を1回押すだけです。</p>
+</section>
+
+<section id="today-ja" class="ja" lang="ja">
+  <h2>今日</h2>
+  <p class="lead">司令室のような画面です。今日のすべてが1画面に集まります。</p>
+  <div class="cards">
+    <div><h4>上のパネル</h4><p>リアルタイムの時計、日付、今日の予定数と期限数、期限切れの数、今年の進み具合、右の箱に<b>次の期限</b>が出ます。</p></div>
+    <div><h4>1週間のバー</h4><p>7日分と、その日の忙しさを示す点。日をタップすると日カレンダーが開きます。</p></div>
+    <div><h4>今日の予定</h4><p>オンにしているすべてのカレンダーの予定が並び、今進行中のものが光ります。オレンジの時計マークはその日の予定時間の合計で、詰まりすぎると赤になります。</p></div>
+    <div><h4>タスク</h4><p>期限切れ・今日・今週・期限なしに分かれます。丸で完了、★でスター、⏰で延期。</p></div>
+    <div><h4>クイック入力</h4><p>何でも入力して「追加」。受信箱に入り、あとで<b>→ タスク</b>で本物のタスクにできます。</p></div>
+    <div><h4>重要3つ・支払い・カウントダウン・ノート・習慣</h4><p>右側の小さなカード。「支払い予定」は7日以内に未払いがあるときだけ出ます。</p></div>
+  </div>
+</section>
+
+<section id="calendar-ja" class="ja" lang="ja">
+  <h2>予定(カレンダー)</h2>
+  <p class="lead">本物のGoogleカレンダーを読み書きするので、変更はどこでも反映されます。</p>
+  <div class="tbl"><table>
+    <tr><th>表示</th><th>使いどころ</th></tr>
+    <tr><td><b>月</b></td><td>全体を見る。左に週番号の列。日をタップすると下に詳細。</td></tr>
+    <tr><td><b>週</b></td><td>時間ごとの計画。<b>空いている時間をタップ</b>すると、その時刻から始まる予定を追加できます。重なる予定は横に並びます。</td></tr>
+    <tr><td><b>日</b></td><td>1日分の時間グリッド。現在時刻に赤い線が出ます。</td></tr>
+    <tr><td><b>リスト</b></td><td>今後45日間のシンプルな一覧。</td></tr>
+    <tr><td><b>タイムライン</b></td><td>30日間の横棒グラフ。複数日の予定や重なりの確認に便利。</td></tr>
+    <tr><td><b>年</b></td><td>ヒートマップ。色が濃い日ほど忙しい日。タップでその日を開きます。</td></tr>
+  </table></div>
+  <h3>よく使う操作</h3>
+  <ul>
+    <li><b>予定を追加:</b>「+ 予定」ボタン、またはキーボードの<kbd>c</kbd>。保存先のカレンダーを選べます。他の人に見えるカレンダーのときは警告が出ます。</li>
+    <li><b>タスクの日付を変える:</b>パソコンでは、月または週の表示でタスクを別の日にドラッグ。スマホでは⏰を使います。</li>
+    <li><b>カレンダーの表示/非表示:</b>上の色つきのチップをタップ。👥は共有カレンダーの印です。</li>
+    <li><b>今日ボタン:</b>今日に戻ります。矢印は表示に応じて月・週・日単位で動きます。</li>
+    <li><b>日本の祝日:</b>赤で表示されます。設定でオフにできます。六曜も設定でオンにできます。</li>
+    <li><b>印刷:</b>🖨ボタンできれいなレイアウトで印刷できます。</li>
+  </ul>
+  <div class="tip"><b>ヒント</b>時刻つきのタスクは、週・日のグリッドにも緑色で出ます。</div>
+</section>
+
+<section id="tasks-ja" class="ja" lang="ja">
+  <h2>タスク</h2>
+  <p class="lead">本物のGoogleタスクに、便利な機能を足したものです。</p>
+  <h3>タスクの追加</h3>
+  <p>「+ タスク」ボタン、またはキーボードの<kbd>n</kbd>。必須なのはタイトルだけで、ほかはすべて任意です。</p>
+  <div class="tbl"><table>
+    <tr><th>項目</th><th>できること</th></tr>
+    <tr><td>期限日・時刻</td><td>時刻を入れると週・日グリッドに出て、通知も使えます。</td></tr>
+    <tr><td>優先度</td><td>青・オレンジ・赤の点で表示。</td></tr>
+    <tr><td>カテゴリ</td><td>アイコンと色の縁がつき、絞り込みや並べ替えができます。</td></tr>
+    <tr><td>見積もり(分)</td><td>1日の作業量の合計と、予定過多の警告に使われます。</td></tr>
+    <tr><td>状態</td><td>未着手・進行中・待ち・完了。</td></tr>
+    <tr><td>くり返し</td><td>N日・N週・Nか月・N年ごと。完了すると次のタスクが自動で作られます。</td></tr>
+    <tr><td>これが終わるまで開始できない</td><td>ほかのタスクを選びます。それが終わるまでこのタスクは完了できません。</td></tr>
+    <tr><td>タグ</td><td>カンマ区切りの言葉で絞り込めます。</td></tr>
+    <tr><td>スター</td><td>スター付きは常に上に並びます。</td></tr>
+    <tr><td>サブタスク</td><td>タスクを開いてサブタスクを追加。何件終わったか進捗バーで分かります。</td></tr>
+    <tr><td>複製</td><td>タスクをコピーします。コピーを編集してください。</td></tr>
+  </table></div>
+  <h3>5つの表示</h3>
+  <ul>
+    <li><b>リスト:</b>リスト・カテゴリ・状態・タグで絞り込み、検索、日付/優先度/カテゴリ/状態で並べ替え。</li>
+    <li><b>ボード:</b>状態ごとの4列。パソコンではカードをドラッグ、スマホでは◀ ▶で移動。</li>
+    <li><b>マトリクス:</b>未完了を「今すぐやる/計画する/素早く/後で」に分けます。緊急=期限が2日以内または超過、重要=優先度が中・高またはスター付き。</li>
+    <li><b>完了済み:</b>終わったタスクの一覧。</li>
+    <li><b>ごみ箱:</b>削除したタスク。「元に戻す」で復活します。復活したタスクは新しいタスクとして作られ、共有は解除されます。</li>
+  </ul>
+  <h3>延期・日付変更</h3>
+  <p>各タスクの⏰を押すと、+1日、+1週間、来週の月曜、好きな日付、日付を消す、が選べます。</p>
+  <h3>テンプレート</h3>
+  <p>テンプレートは、開始日からずらして複数のタスクを一度に作ります。「毎月のテスト準備」「新しいInstagram動画」「来月のカリキュラム」の3つが最初から入っています。自分用は1行に1タスクで次のように書きます。</p>
+  <p><kbd>タイトル | +日数 | カテゴリ | 優先度0-3 | 分</kbd></p>
+  <p>例: <kbd>Film | +1 | Instagram | 2 | 60</kbd></p>
+  <h3>リンクと電話番号</h3>
+  <p>メモに入れたウェブアドレスや電話番号はタップできます。</p>
+  <div class="ok"><b>元に戻す</b>タスクを完了または削除すると、数秒間、画面下に<b>元に戻す</b>ボタンが出ます。</div>
+</section>
+
+<section id="focus-ja" class="ja" lang="ja">
+  <h2>集中</h2>
+  <p class="lead">記録もつけてくれるタイマーです。</p>
+  <ul>
+    <li><b>集中を始める:</b>カウントダウン(標準25分)。終わると5分の休憩が自動で始まります。長さは同じ画面で変更できます。</li>
+    <li><b>ストップウォッチ:</b>上向きに数えます。終わりが決まっていない作業向け。</li>
+    <li><b>取り組むタスク:</b>始める前にタスクを選ぶと、その時間がタスクに記録されます。</li>
+    <li><b>今週の記録時間:</b>日ごとの棒グラフとタスクごとの一覧。30秒より短い記録は保存されません。</li>
+    <li><b>今日の重要3つ:</b>今日できたら成功といえる3つ。終わったらチェック。今日画面にも出ます。</li>
+  </ul>
+  <div class="tip"><b>ヒント</b>ブラウザのタブ名に残り時間が出るので、別のタブからも確認できます。設定で「音を鳴らす」をオンにすると終了時に音が鳴ります。</div>
+  <div class="warn"><b>ご注意</b>動いているタイマーは、開始した端末の中だけのものです。ほかの端末には移りません。保存された記録は同期されます。</div>
+</section>
+
+<section id="habits-ja" class="ja" lang="ja">
+  <h2>習慣</h2>
+  <ul>
+    <li><b>月のグリッド:</b>習慣ごとに1行、1日ごとに1マス。タップでチェック。矢印で別の月へ。各行に連続日数(🔥)、始めてから何日目か、その月の達成率が出ます。</li>
+    <li><b>目標:</b>日付とマイルストーン(1行に1つ)つきで目標を追加。進むごとにチェックすると進捗バーが伸びます。マイルストーンがない場合は、パーセントを自分で入力します。</li>
+    <li><b>今日の記録:</b>日を選んで、気分(5段階の顔)、水の杯数、睡眠時間、運動の分数、感謝の一言、日記を記録します。直近7日が小さな表で見られます。</li>
+  </ul>
+</section>
+
+<section id="work-ja" class="ja" lang="ja">
+  <h2>仕事</h2>
+  <p class="lead">スクールとInstagram向けの機能です。</p>
+  <h3>Instagramプランナー</h3>
+  <p>投稿は<b>アイデア → 編集中 → 予約済み → 投稿済み</b>と進みます。タイトル、日付、キャプション、ハッシュタグ、動画リンク、メモを入れられます。</p>
+  <ul>
+    <li><b>▶</b>次の段階に進めます。</li>
+    <li><b>📅</b>投稿日に標準のGoogleカレンダーへ予定を追加します。</li>
+    <li><b>✓</b>Instagramカテゴリのタスクにします。</li>
+  </ul>
+  <h3>カリキュラムプランナー</h3>
+  <p>月を選び、テーマ(候補のチップをタップするか自由入力)、テスト日(カウントダウンつき)、学習目標、アクティビティ・教材、メモを入れます。さらにレッスンごとに日付・目標・アクティビティを追加できます。最初は来月が開きます。</p>
+  <h3>テンプレート</h3>
+  <p>タスクと同じテンプレートをここでも使えます。「使う」を押すとタスクが作られます。</p>
+</section>
+
+<section id="life-ja" class="ja" lang="ja">
+  <h2>生活</h2>
+  <p class="lead">お金と暮らしのための5つの小さな道具です。</p>
+  <div class="cards">
+    <div><h4>請求</h4><p>請求やサブスクを、金額と支払日つきで追加。毎月か毎年かを選び、月ごとに支払い済みにチェック。上部に今月の合計・支払い済み・未払い・サブスク月額が出ます。</p></div>
+    <div><h4>家計</h4><p>カテゴリ別に支出を記録して今月の合計を確認。設定で月の予算を入れると残りがバーで見え、超えると赤になります。</p></div>
+    <div><h4>リスト</h4><p>買い物や持ち物など、好きな名前のリスト。チェックしたものはワンタップでまとめて消せます。</p></div>
+    <div><h4>連絡先</h4><p>名前と電話番号(タップで発信)。誕生日や記念日を入れると、上のカウントダウン一覧に出ます。</p></div>
+    <div><h4>献立</h4><p>1週間の朝・昼・夜のグリッド。入力すると自動保存。🖨で週間メニューを印刷できます。</p></div>
+  </div>
+  <div class="tip"><b>ヒント</b>通貨の記号は設定で変えられます(¥、$、€、£、₩)。</div>
+</section>
+
+<section id="stats-ja" class="ja" lang="ja">
+  <h2>統計</h2>
+  <ul>
+    <li><b>主な数字:</b>完了したタスクの累計、連続日数、生産性スコア、期限内に終えた割合。</li>
+    <li><b>生産性スコア:</b>直近7日に終えた数 ÷(その数+まだ期限切れのもの)。</li>
+    <li><b>グラフ:</b>週ごとの完了数、カテゴリ別、優先度別、期限内と遅れ。</li>
+    <li><b>今後14日:</b>1日ごとの予定時間(予定+タスクの見積もり)。上限を超える日には警告。</li>
+  </ul>
+  <h3>振り返り</h3>
+  <p><b>振り返り</b>に切り替えると、週または月ごとに「終わったこと」「持ち越したこと」「次にやること」が出て、集中時間、平均の気分、習慣の達成率も分かります。矢印で過去の期間も見られます。</p>
+</section>
+
+<section id="notes-ja" class="ja" lang="ja">
+  <h2>ノートとカウントダウン</h2>
+  <h3>ノート</h3>
+  <p>タイトルと本文つきで、いくつでも作れます。大事なものはピン留めすると上に残ります。今日画面にはすばやくメモできる欄があります。上の検索ボタンはノートも検索します。</p>
+  <h3>カウントダウン</h3>
+  <p>旅行、テスト、誕生日など、好きな日までの日数を数えます。</p>
+  <ul>
+    <li><b>+ カウントダウン:</b>名前、日付、絵文字のアイコン、進捗バー用の開始日(任意)。</li>
+    <li><b>毎年くり返す:</b>誕生日や記念日に使います。</li>
+    <li><b>今日に表示:</b>オフにすると、カウントダウンのタブにだけ表示されます。</li>
+    <li><b>予定から作る:</b>予定の追加・編集で<b>⏳ この日までのカウントダウンも作る</b>にチェックを入れます。1回の保存で両方できます。予定を変更・削除すると、カウントダウンも更新・削除されます。</li>
+    <li>日付が過ぎると「○日前」と、数が増えていきます。</li>
+    <li>タップすると編集・削除できます。</li>
+  </ul>
+</section>
+
+<section id="tools-ja" class="ja" lang="ja">
+  <h2>ツール</h2>
+  <ul>
+    <li><b>日付計算:</b>2つの日付の間の日数、日付に日数を足し引き、期限までの営業日(週末と祝日を除く)。</li>
+    <li><b>今年の進み具合・今月:</b>進んだ割合、残りの日数と週数。</li>
+    <li><b>時計:</b>東京と、選んだ都市の時計。</li>
+    <li><b>.ics書き出し:</b>予定と未完了タスクのカレンダーファイル。Appleカレンダーなどで使えます。</li>
+    <li><b>バックアップ:</b>「バックアップをダウンロード(JSON)」でアプリの全データを保存、「バックアップを復元」で戻します。「タスクをダウンロード(CSV)」で表計算用のデータも出せます。</li>
+  </ul>
+  <div class="tip"><b>ヒント</b>ときどきJSONのバックアップを取っておくと安心です。Driveのデータを消してしまったときの唯一の保険になります。</div>
+</section>
+
+<section id="settings-ja" class="ja" lang="ja">
+  <h2>設定</h2>
+  <div class="tbl"><table>
+    <tr><th>設定</th><th>変わること</th></tr>
+    <tr><td>言語</td><td>English / 日本語をいつでも切り替え。上の「EN / 日本語」ボタンでも同じです。</td></tr>
+    <tr><td>テーマ</td><td>HUD、Kawaii、Pro、Pro(ダーク)。</td></tr>
+    <tr><td>コンパニオン</td><td>今日ページ上部のキャラクターを選ぶ(なしも可)。「コンパニオン」の項を参照。</td></tr>
+    <tr><td>週の始まり・12/24時間</td><td>日曜か月曜。時計の表示形式。</td></tr>
+    <tr><td>標準のカレンダーとリスト</td><td>新しい予定・タスクの保存先。</td></tr>
+    <tr><td>タスク共有用のカレンダー</td><td>👥ボタンでタスクを送る先の共有カレンダー。次の章を見てください。</td></tr>
+    <tr><td>日本の祝日・六曜</td><td>それぞれオン/オフ。</td></tr>
+    <tr><td>ページを開いている間の通知</td><td>タスクと予定のブラウザ通知。何分前かも選べます。画面内ポップアップと音は別のスイッチです。</td></tr>
+    <tr><td>日付の表示</td><td>言語に合わせる、または英語・日本語に固定。</td></tr>
+    <tr><td>予定過多の警告</td><td>何時間を超えたら赤にするか。標準は8時間。</td></tr>
+    <tr><td>通貨・月の予算</td><td>「生活」で使われます。</td></tr>
+    <tr><td>大きい文字</td><td>全体の文字が大きくなります。</td></tr>
+    <tr><td>タスクのカテゴリ</td><td>名前・色の変更、追加、削除。各カテゴリの下に、カンマ区切りで分類(たとえば「仕事」の下の会社名)を入力できます。タスクを追加するときに2つ目のメニューが表示され、タスク一覧でもその分類で絞り込めます。</td></tr>
+    <tr><td>Face IDロック</td><td>「スマホとログイン」を見てください。</td></tr>
+  </table></div>
+</section>
+
+<section id="layout-ja" class="ja" lang="ja">
+  <h2>画面のカスタマイズ</h2>
+  <p class="lead">画面がごちゃごちゃしていませんか?使わないものは非表示にして、残りを好きな順番にできます。データは消えません。この設定はあなただけのものです。</p>
+  <h3>シンプルモード</h3>
+  <ol class="steps">
+    <li><b>設定</b>を開き、<b>画面のカスタマイズ</b>を探します。</li>
+    <li><b>シンプルモード</b>を押します。今日・予定・タスク・設定だけが残り、今日ページには予定、AIキャプチャ、クイックメモ、タスクだけが表示されます。</li>
+    <li>いつでも<b>すべて表示</b>を押せば、元に戻ります。</li>
+  </ol>
+  <h3>自分で選んで並べる</h3>
+  <ul>
+    <li><b>タブ:</b>チェックを外すと非表示になります。▲ ▼ で順番を変えます。今日と設定は常に表示されます。</li>
+    <li><b>スマホ:</b>下のバーには、並べた順の先頭4つのタブが表示されます。残りは<b>その他</b>に入ります。よく使うものを先頭にしましょう。</li>
+    <li><b>今日ページのカード:</b>チェックを外すと非表示になります。▲ ▼ で上下、◀ ▶ で別の列に移動できます。画面が狭いときは、左・中央・右の順に縦に並びます。</li>
+    <li><b>順番をリセット</b>で元の順番に戻ります。表示・非表示の選択はそのままです。</li>
+  </ul>
+</section>
+
+<section id="bell-ja" class="ja" lang="ja">
+  <h2>アクティビティのベル</h2>
+  <p class="lead">共有カレンダーで、ほかの人が追加・変更・削除したことを、探さなくても確認できます。</p>
+  <ol class="steps">
+    <li>画面上部の<b>🔔</b>を見ます。赤い数字は、新しい動きがあるという印です。</li>
+    <li>ベルを押すと、だれが何を、どのカレンダーに、どれくらい前に追加したかが一覧で表示されます。新しいものは色付きです。</li>
+    <li>項目を押すと、その日に移動します。一覧を開くと、すべて既読になります。</li>
+  </ol>
+  <h3>知っておくと便利なこと</h3>
+  <ul>
+    <li>表示されるのは過去7日間の、<b>ほかの人</b>による変更だけです。自分の変更ではベルは鳴りません。</li>
+    <li>プランナーを開いている間は数分ごとに、またページに戻ったときに確認します。ページを閉じている間は通知できません。</li>
+    <li>対象は共有カレンダーのみで、自分だけのカレンダーは含まれません。</li>
+    <li>オフにするには、<b>設定</b>で<b>アクティビティのベル</b>のチェックを外します。</li>
+  </ul>
+</section>
+
+<section id="fromothers-ja" class="ja" lang="ja">
+  <h2>ほかの人からのToDo</h2>
+  <p class="lead">カレンダーを共有している人が、あなたの「今日」ページの一番上にToDoを入れられます。朝、いちばん最初に確認できます。</p>
+  <h3>ToDoを送る</h3>
+  <ol class="steps">
+    <li>今日ページの<b>📌 ほかの人からのToDo</b>カードで<b>+ ToDoを送る</b>を押します。</li>
+    <li>内容と日付を入力します。共有カレンダーに、先頭に📌が付いて保存されます。</li>
+    <li><b>保存</b>を押します。相手の今日ページに表示されます。</li>
+  </ol>
+  <h3>受け取って完了する</h3>
+  <ul>
+    <li>今日の分と、過去7日間の未完了のものが表示されます。古い未完了のものは、期限日が赤で表示されます。</li>
+    <li>丸を押すと完了です。二人とも✓が付きます。間違えたらすぐに<b>元に戻す</b>を押します。</li>
+    <li><b>👥</b>ボタンで共有したタスクも、相手のここに表示されます。</li>
+    <li>自分で入れたものは、自分のリストには出ません。ほかの人から届いたものだけが表示されます。</li>
+    <li>カードが見えないときは、<b>設定 → 画面のカスタマイズ</b>でチェックが入っているか確認してください。</li>
+  </ul>
+</section>
+
+<section id="photos-ja" class="ja" lang="ja">
+  <h2>写真</h2>
+  <p class="lead">予定やタスクに写真を付けて、あとでまた開けます。</p>
+  <ol class="steps">
+    <li>予定またはタスクを開き、<b>📎 写真</b>を探します。</li>
+    <li>画像を選びます。スマホでは、撮影するか、ギャラリーから選べます。</li>
+    <li><b>保存</b>を押します。写真は縮小され、Googleドライブの<b>Date Book photos</b>フォルダに保存され、メモにリンクが追加されます。</li>
+    <li>もう一度開いて<b>📎 写真</b>ボタンを押すと表示されます。Googleカレンダー上でもリンクを押せます。</li>
+  </ol>
+  <h3>知っておくと便利なこと</h3>
+  <ul>
+    <li>写真はあなた自身のGoogleドライブに保存され、ご自身の容量を使います。</li>
+    <li>共有カレンダーの項目の場合は、そのカレンダーの人たちが開けるよう、写真も自動で共有されます。個人カレンダーの項目や、共有していないタスクの写真は非公開のままです。</li>
+    <li>初回だけ、Googleから追加の許可を求められます。<b>ログアウト</b>して、もう一度ログインし、許可してください。</li>
+    <li>項目を削除しても、写真は削除されません。ドライブのフォルダから削除できます。</li>
+  </ul>
+</section>
+
+<section id="money-ja" class="ja" lang="ja">
+  <h2>お金の貸し借り</h2>
+  <p class="lead">お互いのために払ったお金を記録して、どちらがいくら借りているかをいつでも確認できます。計算は<b>💰 お金</b>タブがします。</p>
+  <h3>記録を追加する</h3>
+  <ol class="steps">
+    <li><b>お金</b>タブ(スマホでは<b>その他</b>の中のことがあります)を開き、<b>+ 記録</b>を押します。</li>
+    <li>種類を選びます:<b>私が支払い、分担する</b>、<b>私が相手の分を支払った</b>、<b>私が相手に返金した</b>、<b>相手が私に返金した</b>。</li>
+    <li>内容、金額(円)、日付を入力します。分担の場合は、スライダーで相手の負担割合を決めます。50なら半分ずつです。</li>
+    <li>フォームの下に、この記録が残高にどう影響するかが表示されます。<b>保存</b>を押します。</li>
+    <li>任意:レシートの写真を付けられます。写真はGoogleドライブに保存され、相手にも共有されます。</li>
+  </ol>
+  <h3>残高の見方</h3>
+  <ul>
+    <li>一番上のカードに、どちらがいくら借りているか(例:「相手があなたに ¥2,500 借りています」)、それぞれの支払い額、返金済みの額が表示されます。</li>
+    <li>履歴には、すべての記録、その影響、そのときの残高が並びます。緑は相手の借りが増えたこと、オレンジはあなたの借りが増えたことを表します。</li>
+    <li>精算するときは、一番上のカードのボタンを押します。支払いが記録されて、残高が0になります。</li>
+  </ul>
+  <h3>知っておくと便利なこと</h3>
+  <ul>
+    <li>二人とも同じ履歴を見ます。記録は共有カレンダーに終日の「💰」予定として保存されますが、通常のカレンダー表示には出ません。</li>
+    <li>編集・削除できるのは、自分が追加した記録だけです。記録を入力した人が、支払った人になります。</li>
+    <li>タブの一番下で、相手の名前を入力できます。表示されるのはあなただけです。</li>
+    <li>この機能を使うには、二人とも最新のプランナーのファイルが必要です。</li>
+  </ul>
+</section>
+
+<section id="aicap-ja" class="ja" lang="ja">
+  <h2>AIキャプチャ</h2>
+  <p class="lead">会話を貼り付けると、AIが日付・タスク・支払いを見つけます。保存する前に必ず確認できます。</p>
+  <h3>使い方</h3>
+  <ol class="steps">
+    <li><b>今日</b>ページの<b>AIキャプチャ</b>に、チャット・メール・メッセージを貼り付けます。英語でも日本語でもOKです。</li>
+    <li><b>✨ 読み取る</b>を押します。数秒で、見つかったものが1件ずつカードで表示されます。</li>
+    <li>各カードで、チェックを外す、タイトルを直す、<b>種類</b>(予定・タスク・リマインド・支払い・メモ・連絡先)を変える、日付と時刻を直す、<b>追加先</b>(自分のカレンダー、共有カレンダー、タスクリスト)を選ぶ、ができます。</li>
+    <li><b>追加</b>を押します。作成されたものと追加先の一覧が表示されます。</li>
+  </ol>
+  <h3>知っておくこと</h3>
+  <ul>
+    <li><b>「追加」を押すまで何も保存されません。</b>文章に日付がなければ空欄のままで、オレンジ色の注意が出ます。日付が必要なもの(予定・リマインド)は、日付が空だとスキップされます。</li>
+    <li><b>リマインド</b>は、その時刻にポップアップ通知が鳴る短い予定として作られます。アプリを閉じていてもスマホで鳴ります。</li>
+    <li><b>支払い</b>は、1回だけのタスクにも、毎月・毎年の支払いページ登録にもできます。</li>
+    <li>貼り付けた文章は、読み取りのためGoogleのGemini AIに送られます。パスワードやカード番号など、見られたくないものは貼らないでください。</li>
+    <li>1日の利用回数に上限があります。「上限に達しました」と出たら、時間をおいてください。</li>
+  </ul>
+</section>
+
+<section id="companion-ja" class="ja" lang="ja">
+  <h2>コンパニオン</h2>
+  <p class="lead">今日ページの上部に小さなキャラクターがいます。タップすると、短いひとことを話し、まばたきしてジャンプします。</p>
+  <h3>キャラクターを選ぶ</h3>
+  <ol class="steps">
+    <li><b>設定</b>を開き、<b>コンパニオン</b>のカードを探します。</li>
+    <li>表示されているキャラクターから一つをタップします。2人組は並んで表示されます。</li>
+    <li>シンプルな表示がよければ<b>なし</b>をタップします。</li>
+  </ol>
+  <h3>知っておくこと</h3>
+  <ul>
+    <li>表示されるのは自分が選べるキャラクターだけです。ほかの人が何を選べるか、何を選んだかは見えません。</li>
+    <li>選んだものは自分のGoogleアカウントに保存され、スマホや別のパソコンでも同じになります。</li>
+    <li>言語設定に合わせて、英語または日本語で話します。</li>
+    <li>丸いキャラクターと「なし」しか出ない場合は、Googleの名前が認識されていません。プランナーを運営している人に伝えてください。</li>
+  </ul>
+</section>
+
+<section id="sharing-ja" class="ja" lang="ja">
+  <h2>ほかの人と共有</h2>
+  <p class="lead">自分のものは非公開です。共有カレンダーに入れたものだけが、ほかの人に見えます。</p>
+  <h3>非公開のものと共有されるもの</h3>
+  <div class="tbl"><table>
+    <tr><th>項目</th><th>見える人</th></tr>
+    <tr><td>自分のカレンダー</td><td>自分だけ。</td></tr>
+    <tr><td>タスク、習慣、ノート、カウントダウン、請求、「生活」「仕事」「集中」のすべて</td><td>自分だけ。</td></tr>
+    <tr><td>「共有カレンダー」のような共有カレンダーの予定</td><td>そのカレンダーを共有している全員。</td></tr>
+  </table></div>
+  <h3>共有カレンダーの作り方</h3>
+  <ol class="steps">
+    <li>パソコンのGoogleカレンダーで、新しいカレンダーを作ります(例「共有カレンダー」)。</li>
+    <li>その設定を開き、<b>特定のユーザーと共有</b>で相手のGmailを追加し、<b>予定の変更権限</b>を選びます。</li>
+    <li>相手はGoogleから届くメールで承諾し、Googleカレンダーの左側でチェックを入れておきます。</li>
+    <li>二人ともプランナーを再読み込みします。カレンダーが👥つきで表示され、予定追加時のカレンダー選択にも出ます。</li>
+  </ol>
+  <div class="warn"><b>絶対にしない</b>どのカレンダーも「一般公開する」にチェックを入れないでください。インターネット上の誰でも見られるようになります。</div>
+  <h3>タスクを共有する</h3>
+  <p>Googleタスクは人どうしで共有できないため、このアプリは期限を共有します。</p>
+  <ol>
+    <li>設定で<b>タスク共有用のカレンダー</b>を選びます。</li>
+    <li>タスクの👥ボタンを押すか、タスクの中の共有チェックボックスにチェックを入れます。</li>
+    <li>共有カレンダーの期限日に、タスク名の終日予定が追加されます。タスクを完了するとタイトルの前に✓がつきます。共有をやめるかタスクを削除すると予定も消えます。</li>
+  </ol>
+  <p>共有するには期限日が必要です。共有されるのはタイトルと日付だけで、メモ・タグ・優先度は共有されません。</p>
+</section>
+
+<section id="limits-ja" class="ja" lang="ja">
+  <h2>Googleでできないこと</h2>
+  <p class="lead">あとで驚かないように、先にまとめておきます。</p>
+  <div class="tbl"><table>
+    <tr><th>機能</th><th>ここでの仕組み</th></tr>
+    <tr><td>くり返しタスク、期限時刻、「待ち」状態、カテゴリの色、優先度、タグ、見積もり</td><td>Googleタスクにはこれらを入れる場所がないため、アプリがGoogleドライブの非表示ファイルに保存します。プランナーでは使えますが、Googleタスクのアプリには出ません。</td></tr>
+    <tr><td>通知</td><td>プランナーのページを開いている間だけ。いつでも通知がほしいときはGoogleカレンダーアプリの通知を使ってください。</td></tr>
+    <tr><td>タスクの共有</td><td>共有カレンダー上のタイトルと日付として(上の章を見てください)。</td></tr>
+    <tr><td>ログイン</td><td>テストモードの間は、約7日ごとにGoogleの再承認が必要です。Google Cloudでアプリを公開するとなくなります。</td></tr>
+  </table></div>
+  <div class="ok"><b>データについて</b>すべて自分のGoogleアカウントに保存されます(カレンダー、タスク、このアプリだけが開けるドライブの非表示ファイル1つ)。ウェブサイトのサーバーには何も保存されません。</div>
+</section>
+
+<section id="fix-ja" class="ja" lang="ja">
+  <h2>うまくいかないとき</h2>
+  <div class="tbl"><table>
+    <tr><th>症状</th><th>試すこと</th></tr>
+    <tr><td>共有カレンダーが出ない</td><td>相手が共有メールを承諾したか、Googleカレンダーでチェックが入っているか、権限が「予定の変更権限」かを確認し、プランナーを再読み込みします。</td></tr>
+    <tr><td>赤い「再接続」バー</td><td>再接続を押します。</td></tr>
+    <tr><td>更新が反映されない</td><td>強制再読み込み:Windowsは<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>、Macは<kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>。スマホはアプリを閉じて開き直します。アイコンが古いままなら、削除してホーム画面にもう一度追加します。</td></tr>
+    <tr><td>「オフライン」と出る</td><td>通信を確認してください。最新の変更は保持され、つながったら送られます。</td></tr>
+    <tr><td>タスクが見つからない</td><td>タスクの上にある絞り込みと「完了したものも表示」を確認。ごみ箱も見てください。</td></tr>
+    <tr><td>予定が見つからない</td><td>予定のカレンダーのチップが、予定タブの上でオンになっているか確認します。</td></tr>
+    <tr><td>通知が出ない</td><td>設定で「ページを開いている間の通知」をオンにし、ブラウザの通知を許可します。ページを開いている必要があります。</td></tr>
+  </table></div>
+</section>
+
+<section id="keys-ja" class="ja" lang="ja">
+  <h2>ショートカット</h2>
+  <p class="lead">パソコンのキーボード用です。アプリ内で<kbd>?</kbd>を押すと一覧が出ます。</p>
+  <div class="tbl"><table>
+    <tr><th>キー</th><th>動作</th></tr>
+    <tr><td><kbd>n</kbd></td><td>新しいタスク</td></tr>
+    <tr><td><kbd>c</kbd></td><td>新しい予定</td></tr>
+    <tr><td><kbd>t</kbd></td><td>今日へ</td></tr>
+    <tr><td><kbd>/</kbd></td><td>すべてを検索</td></tr>
+    <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>カレンダーで前/次の月・週・日</td></tr>
+    <tr><td><kbd>?</kbd></td><td>ショートカット一覧を表示</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>ポップアップを閉じる</td></tr>
+  </table></div>
+</section>
+<p class="empty" id="none"><span class="en">Nothing matches your search.</span><span class="ja">見つかりませんでした。</span></p>
+</main>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement,L='en';
+  try{L=localStorage.getItem('guideLang')||''}catch(e){}
+  if(L!=='en'&&L!=='ja')L=(navigator.language||'en').toLowerCase().indexOf('ja')===0?'ja':'en';
+  var none=document.getElementById('none'),io=null;
+  function apply(){
+    root.dataset.l=L;root.lang=L;document.title=L==='ja'?'手帳アプリ 使い方ガイド':'Date Book User Guide';
+    var q=''; [].forEach.call(document.querySelectorAll('.qin'),function(i){i.value=''});
+    filter('');
+  }
+  function filter(v){
+    v=v.trim().toLowerCase();var shown=0;
+    [].forEach.call(document.querySelectorAll('main section'),function(s){
+      var mine=s.classList.contains(L);if(!mine){s.hidden=false;return}
+      var ok=!v||s.textContent.toLowerCase().indexOf(v)>-1;s.hidden=!ok;if(ok)shown++;
+    });
+    [].forEach.call(document.querySelectorAll('nav.toc a'),function(a){var s=document.querySelector(a.getAttribute('href'));a.style.display=(s&&s.hidden)?'none':''});
+    none.style.display=shown?'none':'block';
+  }
+  [].forEach.call(document.querySelectorAll('.qin'),function(i){i.addEventListener('input',function(){filter(i.value)})});
+  [].forEach.call(document.querySelectorAll('.langsw button'),function(b){b.addEventListener('click',function(){L=b.dataset.l;try{localStorage.setItem('guideLang',L)}catch(e){}apply();window.scrollTo(0,0)})});
+  if('IntersectionObserver' in window){
+    var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+    io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-20% 0px -70% 0px'});
+    [].forEach.call(document.querySelectorAll('main section'),function(s){io.observe(s)});
+  }
+  apply();
+})();
+</script>
+
+</body></html>

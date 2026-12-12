@@ -1,0 +1,11 @@
+# secrets and runtime files: never commit these
+ai.php
+ai-config.php
+.ai-usage.json
+ai-usage.json
+.env
+# system and editor files
+.DS_Store
+.idea/
+.vscode/
+node_modules/
