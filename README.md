@@ -23,7 +23,7 @@ A planner dashboard that my staff and I use every day. It is one web page (no bu
 | **AI capture** | Paste a chat or email. An AI finds the dates, tasks and bills in it, and you confirm each one before anything is saved. |
 | **Sharing** | Private by default. Shared calendars show other people's changes in an activity bell, and they can send you to-dos that appear at the top of Today. |
 
-More screenshots: [calendar](screenshots/calendar-week.jpg) · [tasks board](screenshots/tasks-board.jpg) · [matrix](screenshots/tasks-matrix.jpg) · [habits](screenshots/habits.jpg) · [bills](screenshots/life-bills.jpg) · [stats](screenshots/stats.jpg) · [AI capture](screenshots/ai-capture.jpg) · [日本語](screenshots/today-ja.jpg) · [phone](screenshots/phone-today.jpg) · themes: [Kawaii](screenshots/theme-kawaii.jpg), [Pro](screenshots/theme-pro.jpg)
+More screenshots: [calendar](screenshots/calendar-week.jpg) · [tasks board](screenshots/tasks-board.jpg) · [matrix](screenshots/tasks-matrix.jpg) · [habits](screenshots/habits.jpg) · [bills](screenshots/life-bills.jpg) · [stats](screenshots/stats.jpg) · [AI capture](screenshots/ai-capture.jpg) · [日本語](screenshots/today-ja.jpg) · [phone](screenshots/phone-today.jpg) · themes: [Kawaii](screenshots/theme-kawaii.jpg), [Dark](screenshots/theme-hud.jpg)
 
 ## How it is built
 

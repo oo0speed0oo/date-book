@@ -110,7 +110,7 @@
   const log = (n, pattern) => { const o = {}; for (let i = 0; i < n; i++) if (pattern(i)) o[day(-i)] = 1; return o; };
   const appData = {
     v: 1, u: U,
-    settings: { su: U, lang: 'en', theme: 'hud', weekStart: 1, h24: true, jpHol: true, defCal: 'primary', defList: 'L1', notify: false, hidden: [], clockTz: 'America/New_York', cur: '¥', budget: 60000, comp: 'alex' },
+    settings: { su: U, lang: 'en', theme: 'pro', weekStart: 1, h24: true, jpHol: true, defCal: 'primary', defList: 'L1', notify: false, hidden: [], clockTz: 'America/New_York', cur: '¥', budget: 60000, comp: 'alex' },
     meta: [
       ...[['t30','teach',1],['t31','insta',2],['t32','bills',2],['t33','teach',3],['t34','insta',2],['t35','work',1],['t36','work',2],['t37','personal',1],['t38','teach',2],['t39','work',2],['t40','insta',2],['t41','bills',2],['t42','teach',1],['t43','work',2],['t44','teach',1]].map(([id,cat,pri]) => ({ id, pri, tags: [], cat, est: 30, u: U })),
       { id: 't1', pri: 2, tags: ['parents'], cat: 'work', sub: 'Client A', est: 15, u: U },
